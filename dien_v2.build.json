@@ -1,0 +1,32 @@
+{
+  "tier": "lite",
+  "engineVersion": "2.3.0",
+  "seed": "3834027ab393a37d3d070d05284390cc7b443c1903edcb11ce6d6422f5525514",
+  "buildId": "6bfa71c7856d054e54deb77d",
+  "inputBytes": 5273,
+  "outputBytes": 44726,
+  "elapsedMs": 48.18,
+  "engine": "vm-whole-program",
+  "outputSha256": "68c6536ea8e61b5956a3fd5682659a9ac207fd7c7d6f6773d41ccd8e657d9c75",
+  "target": "luau",
+  "syntaxValidated": true,
+  "runtimeValidated": false,
+  "antiDebug": false,
+  "banner": true,
+  "warnings": [
+    "When iterating a table with a protected metatable, pass an explicit iterator function; a callable table alone may not work."
+  ],
+  "vmInstructions": 1336,
+  "vmProtos": 10,
+  "vmConstants": 185,
+  "vmBlobBytes": 19797,
+  "vmOpcodeTokens": 123,
+  "vmDispatchSlots": 44,
+  "vmShuffledBlocks": 159,
+  "vmInstructionEncoding": "per-prototype-position-mask-v1",
+  "vmIntegrity": "dual-checksum-v1",
+  "vmPayloadDecode": "verified-stream-v1",
+  "vmLayers": 1,
+  "vmInnerInstructions": 1336,
+  "vmInnerConstants": 185
+}
