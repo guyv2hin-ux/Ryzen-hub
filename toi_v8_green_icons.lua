@@ -1935,12 +1935,16 @@ function Lib.CreateMain(a, b)
 		pcfg = type(pcfg) == "table" and pcfg or {}
 		local pageName = tostring(pcfg.Page_Name or pcfg.Page_Title or "Page")
 		local pageIcons = {
-			["Farming"] = "🗡",
-			["race"] = "𖤍",
-			["Quests/Items"] = "⚔︎",
-			["sea"] = "𓂀",
-			["Setting"] = "𖡼",
-			["Status And Server"] = "𖣘",
+			["Farming"] = "⚒",
+			["Hop Boss"] = "♛",
+			["Fishing"] = "⚓",
+			["Fruit Raid"] = "☄",
+			["sea"] = "☯",
+			["race"] = "🪽",
+			["Quests/Items"] = "⚔",
+			["Islands"] = "⛩",
+			["Setting"] = "⚙",
+			["Status And Server"] = "◉",
 		}
 		local pageIcon = pageIcons[pageName] or ""
 		local pageLabel = (pageIcon ~= "" and (pageIcon .. "  ") or "") .. pageName
