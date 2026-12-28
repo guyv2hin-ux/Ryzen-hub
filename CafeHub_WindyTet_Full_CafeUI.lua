@@ -161,7 +161,7 @@ local A = (function()
     end)
     local TabIcons = {
         ["Shop"]="shopping-cart", ["Status And Server"]="server", ["LocalPlayer"]="user",
-        ["Setting"]="settings", ["Frame"]="sword",
+        ["Setting"]="settings", ["Farming"]="swords",
         ["Stack Farming"]="layers", ["Farming Other"]="leaf", ["Fruit Raid"]="cherry",
         ["Sea Event"]="waves", ["Upgrade Race"]="moon", ["Quests/Items"]="scroll-text",
         ["Volcano Event"]="flame", ["ESP"]="scan-eye", ["Hop Farm"]="shuffle", ["Fishing"]="fish", ["Settings"]="settings", ["LocalPlayer"]="user", ["Quests/Items"]="scroll-text",
@@ -616,7 +616,7 @@ local WindyLib = (function()
         local pageByName = {}
         local cafeOrder = {
             "Shop", "Status And Server", "LocalPlayer", "Setting",
-            "Frame", "Stack Farming", "Farming Other", "Fruit Raid", "Sea Event",
+            "Farming", "Stack Farming", "Farming Other", "Fruit Raid", "Sea Event",
             "Upgrade Race", "Quests/Items", "Volcano Event", "ESP", "Hop Farm"
         }
         for _, pageName in ipairs(cafeOrder) do
@@ -624,10 +624,10 @@ local WindyLib = (function()
         end
 
         local route = {
-            ["update log"] = "Status And Server",
             ["info and status"] = "Status And Server",
-            ["farming"] = "Frame",
-            ["frame"] = "Frame",
+            ["farming"] = "Farming",
+            ["frame"] = "Farming",
+            ["farm"] = "Farming",
             ["secret quest"] = "Quests/Items",
             ["setting"] = "Setting",
             ["fishing"] = "Farming Other",
@@ -913,9 +913,8 @@ do
 
     tbl = {}
     -- tab order in the sidebar = creation order
-    tbl.UpdateLog = v:MakeTab({Title = "Tab Update Log", Icon = "scroll-text"}) -- right below Home
     tbl.Info = v:MakeTab({Title = "Tab Info And Status", Icon = "Info"})
-    tbl.Main = v:MakeTab({Title = "Tab Frame", Icon = "sword"})
+    tbl.Main = v:MakeTab({Title = "Tab Farming", Icon = "swords"})
     tbl.SecretQuest = v:MakeTab({Title = "Tab Secret Quest", Icon = "scroll"}) -- right below Farming
     tbl.Settings = v:MakeTab({Title = "Tab Setting", Icon = "rbxassetid://7734053495"})
     tbl.Fish = v:MakeTab({Title = "Tab Fishing", Icon = "rbxassetid://127664059821666"})
@@ -1164,18 +1163,6 @@ do
     end)
 
     local rfSubmarineWorkerSpeak = replicated.Modules.Net["RF/SubmarineWorkerSpeak"]
-
-    tbl.Main:AddSection("Weapon")
-    local v13 = tbl.Main:AddDropdown({
-        Name = "Select Weapon",
-        Options = {"Melee", "Sword", "Blox Fruit", "Gun"},
-        Default = "Melee",
-        Callback = function(chooseWP)
-            _G.ChooseWP = chooseWP
-        end,
-    })
-
-    WeaponDropdown = v13
 
     tbl.Main:AddDropdown({
         Name = "UI Scale",
@@ -6008,166 +5995,6 @@ local v18 = tbl.Misc:AddToggle({
 })
 
 iceWalk = v18
-
--- Update Log tab (shows what changed in each script version)
-local function ZenUpdateLogInit(UI)
-    local SCRIPT_VERSION = "2.5.0"
-    local VERSION_FILE = "ZenHubNextGen_last_version.txt"
-    local LOGO = getgenv().WindyLogo
-
-    -- Newest first. To publish an update: add a new entry on top and bump SCRIPT_VERSION above.
-    local LOG = {
-        {
-            version = "2.5",
-            title = "Big update verson2.5",
-            date = "10/12/2026",
-            Added = {
-                "Updated Đón Tết Đến",
-            },
-        },
-        {
-            version = "1.4.0",
-            date = "2026-12-03 (Thursday)",
-            Improved = {
-                "Update Log tab now sits right below the Home tab",
-                "Secret Quest tab now sits right below the Farming tab",
-            },
-        },
-        {
-            version = "1.3.0",
-            date = "2026-11-28",
-            Added = {
-                "Built-in sea event automation: Auto Sail Boat (by sea level), auto boat purchase and boarding",
-                "Auto attack for Shark, Piranha, Terror Shark, Fish Crew, Haunted Crew, Pirate Grand Brigade, Fish Boat and Sea Beast",
-                "Auto Attack Leviathan, Auto Teleport Frozen Dimension and Auto Drive back to port",
-                "Auto Find Kitsune, Mirage and Prehistoric Island, plus Kitsune shrine teleport, Azure Ember collect and trade",
-                "Auto Sea Status line in the Sea Event tab",
-            },
-            Fixed = {
-                "Sea event toggles did nothing because their logic lived in an outdated remote file",
-                "Boat and sea level dropdowns now have built-in lists so they always load",
-            },
-        },
-        {
-            version = "1.2.0",
-            date = "2026-11-28",
-            Added = {
-                "Built-in Cursed Dual Katana automation: Auto Get CDK, Auto Yama CDK and Auto Tushita CDK now run inside the script",
-                "Auto Yama Sword (Elite Hunter x30 + sealed katana) and Auto Tushita Sword (Chalice, rip_indra, torches, Longma)",
-                "Live CDK step shown in the Cursed Dual Katana section of the Quests tab",
-            },
-            Fixed = {
-                "CDK, Yama and Tushita toggles did nothing because their logic lived in an outdated remote file",
-            },
-        },
-        {
-            version = "1.1.0",
-            date = "2026-11-28",
-            Added = {
-                "Secret Quest tab: Auto Secret Quest with status, automation, settings, quest selection and one sub category per island",
-                "Discord webhooks (Misc tab): Mirage Island, Full Moon, Kitsune Island, Fruit Spawned and Boss Spawned with per-event toggles",
-                "Your Time & Date (Info tab): local time, date, day, timezone, UTC time and session time",
-                "Update Log tab",
-            },
-            Improved = {
-                "Webhooks only post when something changes, so servers are no longer spammed",
-                "Boss webhook now sends only when a boss is actually found",
-            },
-            Fixed = {
-                "Webhook script syntax error caused by an unclosed loop",
-                "Full Moon icons now match the correct moon phase",
-            },
-        },
-        {
-            version = "1.0",
-            title = "New Script Release",
-            date = "20/11/2026",
-            Added = {
-                "New Script Release",
-            },
-        },
-    }
-
-    local function setDesc(obj, text)
-        if type(obj) ~= "table" then return end
-        pcall(function() obj:SetDesc(text) end)
-    end
-
-    local function readLast()
-        if type(isfile) == "function" and type(readfile) == "function" then
-            local ok, exists = pcall(isfile, VERSION_FILE)
-            if ok and exists then
-                local ok2, text = pcall(readfile, VERSION_FILE)
-                if ok2 and type(text) == "string" then
-                    return (text:gsub("%s+", ""))
-                end
-            end
-        end
-        return nil
-    end
-
-    local function writeLast()
-        if type(writefile) == "function" then
-            pcall(writefile, VERSION_FILE, SCRIPT_VERSION)
-        end
-    end
-
-    local lastSeen = readLast()
-    local updated = lastSeen ~= SCRIPT_VERSION
-
-    UI:AddSection("Update Log")
-    local latest = LOG[1]
-    UI:AddParagraph("Current Version", "v" .. SCRIPT_VERSION .. (latest and ("  |  Updated " .. latest.date) or ""))
-    local statusText
-    if lastSeen == nil then
-        statusText = "Welcome! Check the sections below to see what is included."
-    elseif updated then
-        statusText = "Updated from v" .. lastSeen .. " to v" .. SCRIPT_VERSION .. ". See what is new below."
-    else
-        statusText = "You are on the latest version."
-    end
-    UI:AddParagraph("Status", statusText)
-
-    local function bullets(list)
-        local lines = {}
-        for _, item in ipairs(list) do
-            lines[#lines + 1] = "• " .. item
-        end
-        return table.concat(lines, "\n")
-    end
-
-    for index, entry in ipairs(LOG) do
-        local title = entry.title and (entry.title .. " (" .. entry.date .. ")") or ("v" .. entry.version .. " - " .. entry.date)
-        if index == 1 then title = title .. " (Latest)" end
-        UI:AddSection(title)
-        for _, category in ipairs({ "Added", "Improved", "Fixed", "Removed" }) do
-            local list = entry[category]
-            if type(list) == "table" and #list > 0 then
-                UI:AddParagraph(category, bullets(list))
-            end
-        end
-    end
-
-    if updated then
-        task.spawn(function()
-            task.wait(4)
-            pcall(function()
-                v:Notify({
-                    Title = "Windy Hub | Tết Verson2.5 updated",
-                    Content = (lastSeen and ("Updated to v" .. SCRIPT_VERSION) or ("Welcome to v" .. SCRIPT_VERSION)) .. ". Check the Update Log tab to see what's new.",
-                    Image = LOGO,
-                    Duration = 8,
-                })
-            end)
-        end)
-        writeLast()
-    end
-end
-
-task.spawn(function()
-    local ok, err = pcall(ZenUpdateLogInit, tbl.UpdateLog)
-    if not ok then warn("[ZenHub][UpdateLog] failed to start: " .. tostring(err)) end
-end)
 
 -- Your time & date (Info tab sub category)
 local function ZenTimeInit(UI)
@@ -44831,7 +44658,8 @@ local v2 = {Valid = true, Details = {}}
 					tbl13.SkillRows(ui.SeaSkill, tbl2.skillWeaponLabels, "", "SkillHold", tbl12.pickedSkillKeys, tbl12.skillHoldSeconds, nil, function()
 					end)
 
-					tbl14.weapon = tbl13.Pick(ui.Section, "Weapon", "Vũ Khí", "FarmWeapon", { "Melee", "Sword", "Blox Fruit", "Gun" }, "Melee", function(arg)
+					local farmWeaponSection = ui.FarmMain:AddSection({ Name = "Weapon", Desc = "Choose the weapon used by farming", Icon = "swords" })
+					tbl14.weapon = tbl13.Pick(farmWeaponSection, "Weapon", "Vũ Khí", "FarmWeapon", { "Melee", "Sword", "Blox Fruit", "Gun" }, "Melee", function(arg)
 						str = arg
 						fn11()
 					end)
