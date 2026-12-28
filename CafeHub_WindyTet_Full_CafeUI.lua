@@ -161,10 +161,10 @@ local A = (function()
     end)
     local TabIcons = {
         ["Shop"]="shopping-cart", ["Status And Server"]="server", ["LocalPlayer"]="user",
-        ["Setting"]="settings", ["Hold and Select Skill"]="zap", ["Farming"]="sword",
+        ["Setting"]="settings", ["Frame"]="sword",
         ["Stack Farming"]="layers", ["Farming Other"]="leaf", ["Fruit Raid"]="cherry",
         ["Sea Event"]="waves", ["Upgrade Race"]="moon", ["Quests/Items"]="scroll-text",
-        ["Volcano Event"]="flame", ["PVP"]="swords", ["Hop Farm"]="shuffle", ["Fishing"]="fish", ["Settings"]="settings", ["LocalPlayer"]="user", ["Quests/Items"]="scroll-text",
+        ["Volcano Event"]="flame", ["ESP"]="scan-eye", ["Hop Farm"]="shuffle", ["Fishing"]="fish", ["Settings"]="settings", ["LocalPlayer"]="user", ["Quests/Items"]="scroll-text",
     }
     local function tabIcon(parent, pageName)
         local img = mk("ImageLabel",parent,{Name="TabIcon",Size=UDim2.fromOffset(18,18),
@@ -615,9 +615,9 @@ local WindyLib = (function()
         local main = A.CreateMain({Title = "Cafe Hub", Desc = " - Blox Fruit"})
         local pageByName = {}
         local cafeOrder = {
-            "Shop", "Status And Server", "LocalPlayer", "Setting", "Hold and Select Skill",
-            "Farming", "Stack Farming", "Farming Other", "Fruit Raid", "Sea Event",
-            "Upgrade Race", "Quests/Items", "Volcano Event", "PVP", "Hop Farm"
+            "Shop", "Status And Server", "LocalPlayer", "Setting",
+            "Frame", "Stack Farming", "Farming Other", "Fruit Raid", "Sea Event",
+            "Upgrade Race", "Quests/Items", "Volcano Event", "ESP", "Hop Farm"
         }
         for _, pageName in ipairs(cafeOrder) do
             pageByName[pageName] = main.CreatePage({Page_Name = pageName, Page_Title = pageName})
@@ -626,7 +626,8 @@ local WindyLib = (function()
         local route = {
             ["update log"] = "Status And Server",
             ["info and status"] = "Status And Server",
-            ["farming"] = "Farming",
+            ["farming"] = "Frame",
+            ["frame"] = "Frame",
             ["secret quest"] = "Quests/Items",
             ["setting"] = "Setting",
             ["fishing"] = "Farming Other",
@@ -634,7 +635,8 @@ local WindyLib = (function()
             ["sea event"] = "Sea Event",
             ["mirage and race"] = "Upgrade Race",
             ["volcano event"] = "Volcano Event",
-            ["stats and esp"] = "PVP",
+            ["stats and esp"] = "ESP",
+            ["esp"] = "ESP",
             ["fruit and raid"] = "Fruit Raid",
             ["local player"] = "LocalPlayer",
             ["teleport"] = "Hop Farm",
@@ -913,7 +915,7 @@ do
     -- tab order in the sidebar = creation order
     tbl.UpdateLog = v:MakeTab({Title = "Tab Update Log", Icon = "scroll-text"}) -- right below Home
     tbl.Info = v:MakeTab({Title = "Tab Info And Status", Icon = "Info"})
-    tbl.Main = v:MakeTab({Title = "Tab Farming", Icon = "rbxassetid://7733960981"})
+    tbl.Main = v:MakeTab({Title = "Tab Frame", Icon = "sword"})
     tbl.SecretQuest = v:MakeTab({Title = "Tab Secret Quest", Icon = "scroll"}) -- right below Farming
     tbl.Settings = v:MakeTab({Title = "Tab Setting", Icon = "rbxassetid://7734053495"})
     tbl.Fish = v:MakeTab({Title = "Tab Fishing", Icon = "rbxassetid://127664059821666"})
@@ -921,7 +923,7 @@ do
     tbl.SeaEvent = v:MakeTab({Title = "Tab Sea Event", Icon = "waves"})
     tbl.Race = v:MakeTab({Title = "Tab Mirage And Race", Icon = "rbxassetid://11162889532"})
     tbl.Prehistoric = v:MakeTab({Title = "Tab Volcano Event", Icon = "tent"})
-    tbl.Esp = v:MakeTab({Title = "Tab Stats And Esp", Icon = "rbxassetid://7040410130"})
+    tbl.Esp = v:MakeTab({Title = "Tab ESP", Icon = "scan-eye"})
     tbl.Raids = v:MakeTab({Title = "Tab Fruit And Raid", Icon = "rbxassetid://11155986081"})
     tbl.Combat = v:MakeTab({Title = "Tab Local Player", Icon = "rbxassetid://13075651575"})
     tbl.Travel = v:MakeTab({Title = "Tab Teleport", Icon = "locate"})
@@ -1163,6 +1165,7 @@ do
 
     local rfSubmarineWorkerSpeak = replicated.Modules.Net["RF/SubmarineWorkerSpeak"]
 
+    tbl.Main:AddSection("Weapon")
     local v13 = tbl.Main:AddDropdown({
         Name = "Select Weapon",
         Options = {"Melee", "Sword", "Blox Fruit", "Gun"},
