@@ -19,7 +19,7 @@ elseif getgenv().RealKidHubRunning == game.JobId then
 else
 	task.spawn(function()
 		pcall(function()
-			loadstring(game:HttpGet("https://raw.githubusercontent.com/traurobloxdeptrai/traukhoaito/refs/heads/main/anhdomixi.lua"))()
+			end)
 		end)
 	end)
 	getgenv().RealKidHubRunning = game.JobId
