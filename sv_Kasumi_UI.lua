@@ -5989,7 +5989,6 @@ do
         })
 
         lastNativeWindow = native
-        lastNativeWindow = native
         local compatWindow = {}
 
         function compatWindow:AddTab(tabData)
@@ -6638,7 +6637,7 @@ end
 		end
 
 		function window:MakeTab(p)
-			local v33 = window:AddTab(type(p) == "table" and p.Title or p)
+			local v33 = window:AddTab(type(p) == "table" and p or { Title = p })
 			local v34
 			local v35 = {}
 
