@@ -28,7 +28,7 @@ local tbl = {
 		local CoreGui = game:GetService("CoreGui")
 		local UserInputService = game:GetService("UserInputService")
 
-		local BANANA_UI_URL = "https://raw.githubusercontent.com/guyv2hin-ux/Ryzen-hub/2e15601f8a01dbc8ce41236ae11b1999f687c5e8/noFilter.png"
+		local BANANA_UI_URL = "https://raw.githubusercontent.com/obiiyeuem/vthangsitink/refs/heads/main/zzzz.lua"
 		local BANANA_GUI_NAME = "Nousigi Hub GUI"
 		local SCRIPT_NAME = "Realkid hub: blox fruit"
 		local BLUE = Color3.fromRGB(0, 145, 255)
